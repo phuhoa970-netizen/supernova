@@ -21,7 +21,9 @@ public class SupernovaMod implements ModInitializer {
     public void onInitialize() {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
             dispatcher.register(Commands.literal("supernova")
-                .requires(src -> src.hasPermission(2))
+                            dispatcher.register(Commands.literal("supernova")
+                .executes(c -> start(c.getSource(), 3, 3.0))
+                .then(Commands.literal("stop").executes(c -> { SupernovaEvent.stopAll(); return 1; }))
                 .executes(c -> start(c.getSource(), 3, 3.0))
                 .then(Commands.literal("stop").executes(c -> { SupernovaEvent.stopAll(); return 1; }))
                 .then(Commands.argument("quality", IntegerArgumentType.integer(1, 4))
