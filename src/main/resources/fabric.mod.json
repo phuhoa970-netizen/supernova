@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "supernova",
+  "version": "${version}",
+  "name": "Supernova",
+  "description": "Mô phỏng vụ nổ siêu tân tinh bằng hạt: /supernova",
+  "authors": ["you"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": { "main": ["vn.supernova.SupernovaMod"] },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
